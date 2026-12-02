@@ -86,6 +86,11 @@ def get_arguments():
     parser.add_argument('-mid', '--min_id', action='store',
                         help='Minimium identity to Abricate database required',
                         default='80')
+    
+    # specify minimum coverage
+    parser.add_argument('-mcov', '--min_cov', action='store',
+                        help='Minimium coverage to Abricate database required',
+                        default='80')
 
     # output verbosity
     parser.add_argument(
@@ -168,6 +173,8 @@ def run_abricate(file):
         args.database,
         "--min_id",
         args.min_id,
+        "--min_cov",
+        args.min_cov,
         file]  # shell commands
     p = subprocess.Popen(
         abricate_command,
