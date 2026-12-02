@@ -81,6 +81,11 @@ def get_arguments():
     parser.add_argument('-db', '--database', action='store',
                         help='Choose Abricate database e.g. NCBI, resfinder',
                         default='ncbi')
+    
+    # specify minimum identity
+    parser.add_argument('-mid', '--min_id', action='store',
+                        help='Minimium identity to Abricate database required',
+                        default='80')
 
     # output verbosity
     parser.add_argument(
@@ -161,6 +166,8 @@ def run_abricate(file):
         "abricate",
         "--db",
         args.database,
+        "--min_id",
+        args.min_id,
         file]  # shell commands
     p = subprocess.Popen(
         abricate_command,
