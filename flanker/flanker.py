@@ -171,20 +171,22 @@ def run_abricate(file):
         "abricate",
         "--db",
         args.database,
-        "--min_id",
+        "--minid",
         args.min_id,
-        "--min_cov",
+        "--mincov",
         args.min_cov,
-        file]  # shell commands
-    p = subprocess.Popen(
+        file]
+    result = subprocess.run(
         abricate_command,
         stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE)  # run abricate
-    out, _ = p.communicate()  # read stdout data
-    out = out.decode()  # decode from unicode
-    o = open(str(file + '_resfinder'), 'w')  # create output file
-    o.write(out)  # write output file
-    o.close()  # close output
+        stderr=subprocess.PIPE,
+        encoding="utf-8")
+    if result.returncode:
+        raise SystemExit(
+            f"ABRicate failed with exit code {result.returncode}.\n{result.stderr.strip()}")
+
+    with open(file + '_resfinder', 'w') as output:
+        output.write(result.stdout)
 
 # returns the start and end positions of the annotation
 
